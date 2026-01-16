@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Track Request{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="card-title text-center mb-3">
+                    Track Your Document
+                </h4>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Request Code
+                        </label>
+                        <input
+                            type="text"
+                            name="request_code"
+                            class="form-control"
+                            placeholder="e.g. SM-AB1234"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-primary">
+                            Track Request
+                        </button>
+                    </div>
+                </form>
+
+                {% if error %}
+                    <div class="alert alert-danger mt-3">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                {% if document %}
+                    <hr>
+
+                    <h6 class="text-muted">Request Details</h6>
+
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <strong>Status:</strong> {{ document.status }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Document:</strong> {{ document.document_type }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Date Requested:</strong> {{ document.date_requested }}
+                        </li>
+                    </ul>
+                {% endif %}
+
+                {% if document.qr_code %}
+                    <div class="text-center mt-3">
+                        <p class="fw-bold">QR Code</p>
+                        <img 
+                            src="{{ document.qr_code.url }}" 
+                            alt="QR Code"
+                            class="img-fluid"
+                            style="max-width: 200px;"
+                        >
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

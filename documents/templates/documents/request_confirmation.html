@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Request Submitted{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+    <div class="card p-4 shadow-lg" style="border-radius: 20px; max-width: 360px; width: 100%; position: relative;">
+
+        <!-- Title with animated dot -->
+        <h3 class="fw-bold text-primary mb-1 position-relative ps-4">
+            Request Submitted!
+            <span class="position-absolute top-0 start-0 bg-primary rounded-circle" style="width:18px; height:18px;"></span>
+            <span class="position-absolute top-0 start-0 bg-primary rounded-circle pulse-dot"></span>
+        </h3>
+        <p class="text-muted mb-3">Your document request has been received successfully.</p>
+
+        <!-- Form-style display -->
+        <form class="d-flex flex-column gap-3">
+
+            <!-- Request Code -->
+            <div class="form-floating">
+                <input type="text" class="form-control" id="requestCode" value="{{ document.request_code }}" readonly>
+                <label for="requestCode">Request Code</label>
+            </div>
+
+            <!-- Status -->
+            <div class="form-floating">
+                <input type="text" class="form-control text-success" id="status" value="{{ document.status }}" readonly>
+                <label for="status">Status</label>
+            </div>
+
+            <!-- QR Code -->
+            {% if document.qr_code %}
+            <div class="text-center">
+                <label class="form-label fw-bold">QR Code</label>
+                <div>
+                    <img src="{{ document.qr_code.url }}" class="img-fluid my-2" style="max-width: 180px;" alt="QR Code">
+                </div>
+                <small class="text-muted">Scan this QR code when claiming your document.</small>
+            </div>
+            {% endif %}
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between mt-3">
+                <a href="{% url 'track_request' %}" class="btn btn-outline-secondary w-45">Track Request</a>
+                <a href="{% url 'request_document' %}" class="btn btn-primary w-45">Submit Another</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

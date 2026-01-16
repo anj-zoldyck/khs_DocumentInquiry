@@ -1,0 +1,19 @@
+for admin
+/admin/
+/documents/analytics/
+/documents/configure_document_types/
+
+for resident
+/documents/request/
+/documents/track/
+/documents/request_confirmation/
+
+for staff
+/admin/
+/documents/dashboard/
+/track/dashboard/
+/documents/update-status/<int:pk>(e.g. 1)/
+/documents/update-status/1/
+/documents/analytics/
+
+pip install -r requirements.txt

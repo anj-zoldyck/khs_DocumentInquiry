@@ -1,0 +1,9 @@
+<h2>Analytics Dashboard</h2>
+
+<p>Total Requests: {{ total_requests }}</p>
+
+<ul>
+{% for item in by_status %}
+    <li>{{ item.status }}: {{ item.total }}</li>
+{% endfor %}
+</ul>

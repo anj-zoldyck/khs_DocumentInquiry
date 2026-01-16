@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-3">Staff Dashboard</h3>
+
+    <!-- Search & Filter -->
+    <form method="GET" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input type="text" name="q" class="form-control" placeholder="Search name or code">
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                {% for s in status_choices %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    <!-- Table -->
+    <table class="table table-bordered table-hover">
+        <thead class="table-primary">
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Document</th>
+                <th>Status</th>
+                <th>Files</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for req in requests %}
+            <tr>
+                <td>{{ req.request_code }}</td>
+                <td>{{ req.name }}</td>
+                <td>{{ req.document_type }}</td>
+                <td>
+                    <span class="badge bg-info">{{ req.status }}</span>
+                </td>
+                <td>
+                    {% if req.requirements %}
+                        <a href="{{ req.requirements.url }}" target="_blank" class="btn btn-sm btn-secondary">View</a>
+                    {% else %}
+                        <span class="text-muted">None</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{% url 'update_status' req.id %}" class="mb-1">
+                        {% csrf_token %}
+                        <select name="status" class="form-select form-select-sm mb-1">
+                            {% for s in status_choices %}
+                            <option value="{{ s }}" {% if req.status == s %}selected{% endif %}>
+                                {{ s }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-primary w-100">Update</button>
+                    </form>
+
+                    {% if req.status == "Ready for Pickup" %}
+                        <a href="{% url 'generate_pdf' req.id %}" class="btn btn-sm btn-success w-100">
+                            Generate PDF
+                        </a>
+                    {% else %}
+                        <button class="btn btn-sm btn-secondary w-100" disabled>
+                            Generate PDF
+                        </button>
+                    {% endif %}
+
+                    {% if req.pdf_file %}
+                    <a href="{{ req.pdf_file.url }}" class="btn btn-sm btn-outline-success w-100 mt-1">
+                        Download PDF
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No requests found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

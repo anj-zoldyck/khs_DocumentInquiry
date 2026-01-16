@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4">📊 Barangay Analytics Dashboard</h3>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 text-center">
+                <h6>Average Processing Time</h6>
+                <h2 class="text-primary">{{ avg_days }} days</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-center">Daily Requests</h6>
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-center">Most Requested Documents</h6>
+                <canvas id="documentChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const dailyLabels = [
+    {% for d in daily_requests %}
+        "{{ d.date }}",
+    {% endfor %}
+];
+
+const dailyData = [
+    {% for d in daily_requests %}
+        {{ d.total }},
+    {% endfor %}
+];
+
+new Chart(document.getElementById('dailyChart'), {
+    type: 'line',
+    data: {
+        labels: dailyLabels,
+        datasets: [{
+            label: 'Requests',
+            data: dailyData,
+            borderColor: '#0d6efd',
+            backgroundColor: 'rgba(13,110,253,0.1)',
+            fill: true
+        }]
+    }
+});
+
+const docLabels = [
+    {% for d in document_stats %}
+        "{{ d.document_type }}",
+    {% endfor %}
+];
+
+const docData = [
+    {% for d in document_stats %}
+        {{ d.total }},
+    {% endfor %}
+];
+
+new Chart(document.getElementById('documentChart'), {
+    type: 'bar',
+    data: {
+        labels: docLabels,
+        datasets: [{
+            label: 'Requests',
+            data: docData,
+            backgroundColor: '#198754'
+        }]
+    }
+});
+</script>
+{% endblock %}
